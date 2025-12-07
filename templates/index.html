@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ config.cover_title if config else "我的博客" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body
+{% if config and config.cover_image %}
+style="background: url('{{ url_for('static', filename=config.cover_image) }}') no-repeat center center fixed;
+       background-size: cover;"
+{% endif %}>
+
+<div class="page-overlay">
+    <header class="site-header">
+        <h1>{{ config.cover_title if config else "我的博客" }}</h1>
+
+        {% if config and config.cover_subtitle %}
+        <p class="subtitle">{{ config.cover_subtitle }}</p>
+        {% endif %}
+
+        <p class="admin-links">
+            <a href="{{ url_for('new_post') }}">✍ 写新文章</a>
+            <a href="{{ url_for('edit_appearance') }}">🎨 编辑封面</a>
+            <a href="{{ url_for('reorder_posts') }}">↕ 调整文章顺序</a>
+        </p>
+    </header>
+
+    <main class="content-on-bg">
+        <h2>文章列表</h2>
+        <ul class="post-list">
+            {% for post in posts %}
+            <li>
+                <a href="{{ url_for('post_detail', post_id=post.id) }}">
+                    {{ post.title }}
+                </a>
+            </li>
+            {% else %}
+            <li>目前还没有任何文章，快去写一篇吧～</li>
+            {% endfor %}
+        </ul>
+    </main>
+</div>
+
+</body>
+</html>

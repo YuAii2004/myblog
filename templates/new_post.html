@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>写新文章 - 我的博客</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page-overlay">
+    <div class="page-container">
+        <h1>写新文章</h1>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            <p>
+                <label>标题：<br>
+                    <input type="text" name="title" size="60" value="{{ title or '' }}">
+                </label>
+            </p>
+
+            <p>
+                <label>内容：<br>
+                    <textarea name="body" rows="10" cols="60">{{ body or '' }}</textarea>
+                </label>
+            </p>
+
+            <p>
+                <label>文章背景图（可选）：<br>
+                    <input type="file" name="bg_image" accept="image/*">
+                </label>
+            </p>
+
+            <p>
+                <button type="submit">发布</button>
+                <a href="{{ url_for('index') }}">取消</a>
+            </p>
+        </form>
+    </div>
+</div>
+</body>
+</html>
+

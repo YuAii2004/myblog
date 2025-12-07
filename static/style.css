@@ -1,0 +1,93 @@
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif;
+    background: #000; /* 没有背景图时的底色 */
+}
+
+/* 覆盖在背景图上的半透明层 */
+.page-overlay {
+    min-height: 100vh;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    padding: 40px 16px 60px;
+}
+
+/* 首页标题区域 */
+.site-header {
+    max-width: 900px;
+    margin: 0 auto 20px;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 38px;
+}
+
+.site-header p.subtitle {
+    margin-top: 10px;
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.site-header .admin-links {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.site-header .admin-links a {
+    margin-right: 10px;
+    color: #ffd780;
+    text-decoration: none;
+}
+
+/* 首页文章列表 */
+.content-on-bg {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.post-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.post-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.post-list li:last-child {
+    border-bottom: none;
+}
+
+.post-list a {
+    text-decoration: none;
+    color: #fff;
+}
+
+.post-list a:hover {
+    text-decoration: underline;
+}
+
+/* 普通页面容器：文章详情、写文章、编辑文章等 */
+.page-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 24px 18px 40px;
+    background: rgba(0, 0, 0, 0.55); /* 半透明黑 */
+    color: #fff;
+    border-radius: 8px;
+}
+
+/* 通用 */
+a {
+    color: #ffd780;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.error {
+    color: #ffb3b3;
+}

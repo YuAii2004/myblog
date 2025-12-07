@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>调整文章顺序 - 我的博客</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page-container">
+    <h1>调整文章顺序</h1>
+    <p>数字越小，文章显示越靠前（可以填 0、1、2、-1 等任意整数）。</p>
+
+    <form method="post">
+        <table>
+            <tr>
+                <th>当前排序值</th>
+                <th>标题</th>
+            </tr>
+            {% for post in posts %}
+            <tr>
+                <td>
+                    <input type="text" name="order_{{ post.id }}" size="4"
+                           value="{{ post.sort_order }}">
+                </td>
+                <td>{{ post.title }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <p style="margin-top: 16px;">
+            <button type="submit">保存排序</button>
+            <a href="{{ url_for('index') }}">返回首页</a>
+        </p>
+    </form>
+</div>
+
+</body>
+</html>

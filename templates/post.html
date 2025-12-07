@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ post.title }} - 我的博客</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body
+{% if post.bg_image %}
+style="background: url('{{ url_for('static', filename=post.bg_image) }}') no-repeat center center fixed;
+       background-size: cover;"
+{% elif config and config.cover_image %}
+style="background: url('{{ url_for('static', filename=config.cover_image) }}') no-repeat center center fixed;
+       background-size: cover;"
+{% endif %}>
+
+<div class="page-overlay">
+    <div class="page-container">
+        <h1>{{ post.title }}</h1>
+
+        <p>{{ post.body }}</p>
+
+        <p>
+            <a href="{{ url_for('edit_post', post_id=post.id) }}">编辑这篇文章</a> |
+            <a href="{{ url_for('index') }}">返回首页</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
